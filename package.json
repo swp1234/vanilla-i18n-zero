@@ -1,0 +1,8 @@
+{
+  "name": "vanilla-i18n-zero",
+  "version": "1.0.0",
+  "description": "Zero-dependency ?lang=-first static site i18n engine in Vanilla JS",
+  "main": "i18n-zero.js",
+  "homepage": "https://dopabrain.com/vanilla-i18n-zero/",
+  "license": "MIT"
+}

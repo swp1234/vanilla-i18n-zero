@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vanilla-i18n-zero — Zero-Dependency Static Site i18n Engine (MIT)</title>
+  <link rel="canonical" href="https://dopabrain.com/vanilla-i18n-zero/">
+  <meta name="description" content="Tiny zero-dependency client-side i18n runtime with ?lang= query priority, <html lang> sync, and XSS-safe DOM updates.">
+  <style>
+    :root{--bg:#090d16;--card:#111827;--border:#273147;--text:#f1f5f9;--muted:#94a3b8;--accent:#818cf8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:28px 18px 60px}
+    .wrap{max-width:780px;margin:0 auto}
+    .badge{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid rgba(129,140,248,0.45);background:rgba(99,102,241,0.16);color:#c7d2fe;font-size:12px;font-weight:700;margin-bottom:12px}
+    h1{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:10px}
+    .lead{color:var(--muted);margin-bottom:20px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:20px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+    select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);font:inherit}
+    pre{background:#060a12;border:1px solid #1e293b;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;color:#cbd5e1;margin-top:10px}
+    .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid rgba(129,140,248,0.45);background:rgba(99,102,241,0.16);color:#e0e7ff;text-decoration:none;font-size:13.5px;font-weight:700}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">MIT Open Source · 12-Language Static i18n</span>
+    <h1 data-i18n="hero.title">vanilla-i18n-zero</h1>
+    <p class="lead" data-i18n="hero.sub">URL ?lang=-first static site internationalization in ~2 KB of pure Vanilla JS.</p>
+    <div class="card">
+      <div class="toolbar">
+        <label for="langPick">Live Locale Switch (?lang= sync):</label>
+        <select id="langPick">
+          <option value="en">English (en)</option><option value="ko">한국어 (ko)</option><option value="ja">日本語 (ja)</option>
+          <option value="zh">简体中文 (zh)</option><option value="de">Deutsch (de)</option><option value="fr">Français (fr)</option>
+        </select>
+      </div>
+      <p data-i18n="demo.msg">Switch the dropdown to update textContent and URL ?lang= safely with zero reloads.</p>
+    </div>
+    <section class="card">
+      <h2>Quick Usage</h2>
+      <pre><code>const i18n = VanillaI18nZero.create({
+  supported: ['en', 'ko', 'ja', 'zh', 'de', 'fr'],
+  baseUrl: '/js/locales'
+});
+i18n.init();</code></pre>
+      <div class="links">
+        <a class="btn" href="https://dopabrain.com/?utm_source=github&utm_medium=oss&utm_campaign=vanilla_i18n_zero">See 12-Language Production App (DopaBrain) →</a>
+        <a class="btn" href="https://github.com/swp1234/vanilla-i18n-zero">GitHub Repository →</a>
+      </div>
+    </section>
+  </main>
+  <script src="i18n-zero.js"></script>
+  <script>
+    var i18n = VanillaI18nZero.create({
+      supported: ['en', 'ko', 'ja', 'zh', 'de', 'fr'],
+      bundles: {
+        en: { hero: { title: 'vanilla-i18n-zero', sub: 'URL ?lang=-first static site internationalization in ~2 KB of pure Vanilla JS.' }, demo: { msg: 'Switch the dropdown to update textContent and URL ?lang= safely with zero reloads.' } },
+        ko: { hero: { title: 'vanilla-i18n-zero', sub: 'URL ?lang= 최우선 12개 언어 정적 사이트 경량 i18n 엔진 (~2 KB)' }, demo: { msg: '언어를 바꾸면 새로고침 없이 안전하게 textContent와 ?lang= 파라미터가 동기화됩니다.' } },
+        ja: { hero: { title: 'vanilla-i18n-zero', sub: 'URL ?lang= 優先の軽量 Vanilla JS 国際化ランタイム (~2 KB)' }, demo: { msg: '言語を切り替えるとリロードなしで安全に textContent と ?lang= が同期します。' } },
+        zh: { hero: { title: 'vanilla-i18n-zero', sub: '基于 URL ?lang= 优先的轻量级纯原生 JS 多语言引擎 (~2 KB)' }, demo: { msg: '切换语言后无需刷新页面即可安全同步 textContent 与 ?lang= 参数。' } },
+        de: { hero: { title: 'vanilla-i18n-zero', sub: 'Statische Mehrsprachigkeit mit ?lang=-Priorität in ~2 KB Vanilla JS.' }, demo: { msg: 'Beim Umschalten werden textContent und ?lang= sicher ohne Neuladen aktualisiert.' } },
+        fr: { hero: { title: 'vanilla-i18n-zero', sub: 'Internationalisation statique avec priorité ?lang= en ~2 Ko de Vanilla JS.' }, demo: { msg: 'Changez la langue pour mettre à jour textContent et ?lang= sans rechargement.' } }
+      }
+    });
+    i18n.init().then(function (loc) {
+      var sel = document.getElementById('langPick');
+      sel.value = loc;
+      sel.addEventListener('change', function () { i18n.setLanguage(sel.value, true); });
+    });
+  </script>
+</body>
+</html>
